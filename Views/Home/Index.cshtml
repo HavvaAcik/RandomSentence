@@ -1,0 +1,189 @@
+﻿@{
+    ViewData["Title"] = "Rastgele Cümle";
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f8ff;
+        padding: 20px;
+    }
+
+    h2, h3, h4 {
+        color: #333;
+    }
+
+    .sentence {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #ff6f61; 
+    }
+
+    form {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 3px 6px rgba(0,0,0,0.15);
+        margin-bottom: 30px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+        color: #444;
+    }
+
+    input[type=text] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    button {
+        background-color: #ff6f61;
+        color: white;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+        button:hover {
+            background-color: #e55b50;
+        }
+
+    hr {
+        margin: 30px 0;
+        border: none;
+        border-top: 1px solid #ccc;
+    }
+
+    ul {
+        background-color: #fff;
+        padding: 10px 15px;
+        border-radius: 8px;
+        box-shadow: 0px 1px 3px rgba(0,0,0,0.1);
+        list-style-type: none;
+    }
+
+        ul li {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+            ul li:last-child {
+                border-bottom: none;
+            }
+
+    /* Yan yana kutular için flex */
+    .row {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .column {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    
+    .subject-box input {
+        background-color: #ffe4e1;
+    }
+    
+    .place-box input {
+        background-color: #e0ffe4;
+    }
+    
+    .object-box input {
+        background-color: #e0f0ff;
+    }
+    
+    .action-box input {
+        background-color: #fff0e0;
+    }
+    
+</style>
+
+<h2>Rastgele Cümle Üretici</h2>
+
+<p class="sentence">@ViewBag.RandomSentence</p>
+
+<form method="get">
+    <button type="submit">Yeni Cümle</button>
+</form>
+
+<hr />
+
+<h3>Yeni Kelime Ekle</h3>
+<form method="post" asp-action="AddSentence">
+    <div class="row">
+        <div class="column subject-box">
+            <label>Kim?</label>
+            <input type="text" name="subjectName" placeholder="Örnek: Ayşe" />
+        </div>
+
+        <div class="column place-box">
+            <label>Yer</label>
+            <input type="text" name="placeName" placeholder="Örnek: okul bahçesinde" />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="column object-box">
+            <label>Nasıl?</label>
+            <input type="text" name="objectName" placeholder="Örnek: gülerek" />
+        </div>
+
+        <div class="column action-box">
+            <label>Ne yapıyor?</label>
+            <input type="text" name="actionName" placeholder="Örnek: koşuyor" />
+        </div>
+    </div>
+
+    <button type="submit">Veriyi Ekle</button>
+</form>
+
+<hr />
+
+<h3>Mevcut Veriler</h3>
+
+<h4>Kim?</h4>
+<ul>
+    @foreach (var s in ViewBag.Subjects)
+    {
+        <li>@s.SubjectName</li>
+    }
+</ul>
+
+<h4>Yer</h4>
+<ul>
+    @foreach (var p in ViewBag.Places)
+    {
+        <li>@p.PlaceName</li>
+    }
+</ul>
+
+<h4>Nasıl?</h4>
+<ul>
+    @foreach (var o in ViewBag.Objects)
+    {
+        <li>@o.ObjectName</li>
+    }
+</ul>
+
+<h4>Ne yapıyor?</h4>
+<ul>
+    @foreach (var a in ViewBag.Actions)
+    {
+        <li>@a.ActionName</li>
+    }
+</ul>
